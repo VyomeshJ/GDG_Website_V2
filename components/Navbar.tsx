@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSignedIn } from "@/lib/neon/browser";
@@ -24,7 +25,7 @@ function NavLogo({
       <Image
         className={`${
           mobile ? "h-14 w-20" : "h-[67px] w-28"
-        } col-start-1 row-start-1 object-contain opacity-100 drop-shadow-[0_8px_12px_rgba(0,0,0,.75)] transition-opacity duration-100 [transition-timing-function:steps(2)] group-hover:opacity-0 group-focus-visible:opacity-0`}
+        } col-start-1 row-start-1 object-contain opacity-100 transition-opacity duration-100 [transition-timing-function:steps(2)] group-hover:opacity-0 group-focus-visible:opacity-0`}
         src="/assets/laser-logo.svg"
         alt=""
         width={112}
@@ -46,13 +47,7 @@ function NavLogo({
   );
 }
 
-export default function Navbar({
-  flat = false,
-  signedIn = false,
-}: {
-  flat?: boolean;
-  signedIn?: boolean;
-}) {
+export default function Navbar({ signedIn = false }: { signedIn?: boolean }) {
   const loggedIn = useSignedIn(signedIn);
   const navigation = [
     "Home",
@@ -66,7 +61,9 @@ export default function Navbar({
 
   const navigateTo = (section: string) => {
     setMenuOpen(false);
-    const scrollBehavior = window.matchMedia("(max-width: 760px)").matches
+    const scrollBehavior = window.matchMedia(
+      "(max-width: 760px), (prefers-reduced-motion: reduce)",
+    ).matches
       ? "auto"
       : "smooth";
 
@@ -102,25 +99,13 @@ export default function Navbar({
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 isolate z-100 px-[clamp(20px,7vw,96px)] py-3 font-boxel text-white transition-colors duration-200 ${
-        menuOpen ? "bg-[#030506]" : "bg-transparent"
-      }`}
-    >
-      <div
-        className={`pointer-events-none absolute inset-x-0 top-0 -z-10 transition-opacity duration-300 ${
-          flat
-            ? "h-[96px] bg-[#030506] max-[760px]:h-[88px]"
-            : "h-[120px] bg-[linear-gradient(to_bottom,rgba(3,5,6,.97)_0%,rgba(3,5,6,.84)_22%,rgba(3,5,6,.62)_42%,rgba(3,5,6,.38)_62%,rgba(3,5,6,.16)_80%,transparent_100%)] max-[760px]:h-[220px]"
-        } ${menuOpen ? "opacity-0" : "opacity-100"}`}
-        aria-hidden="true"
-      />
+    <header className="fixed inset-x-0 top-0 isolate z-100 bg-[#030506] px-[clamp(20px,7vw,96px)] py-3 font-boxel text-white">
       <nav aria-label="Main navigation">
         <div className="ultrawide-navbar mx-auto hidden w-full max-w-[920px] grid-cols-[1fr_auto_1fr] items-center gap-7 min-[761px]:grid">
           <div className="flex justify-end gap-[clamp(18px,3vw,42px)]">
             {navigation.slice(0, 2).map((item) => (
               <button
-                className="cursor-pointer text-[13px] font-extrabold tracking-[.08em] uppercase transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-[#17DFB4] focus-visible:text-[#17DFB4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17DFB4]"
+                className="cursor-pointer text-[13px] font-extrabold tracking-[.08em] uppercase transition-colors duration-150 hover:text-[#17DFB4] focus-visible:text-[#17DFB4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17DFB4]"
                 key={item}
                 type="button"
                 onClick={() => navigateTo(item.toLowerCase())}
@@ -135,7 +120,7 @@ export default function Navbar({
           <div className="flex justify-start gap-[clamp(18px,3vw,42px)]">
             {navigation.slice(2).map((item) => (
               <button
-                className="cursor-pointer text-[13px] font-extrabold tracking-[.08em] uppercase transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-[#17DFB4] focus-visible:text-[#17DFB4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17DFB4]"
+                className="cursor-pointer text-[13px] font-extrabold tracking-[.08em] uppercase transition-colors duration-150 hover:text-[#17DFB4] focus-visible:text-[#17DFB4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17DFB4]"
                 key={item}
                 type="button"
                 onClick={() => navigateTo(item.toLowerCase())}
@@ -146,13 +131,22 @@ export default function Navbar({
           </div>
         </div>
 
-        <div className="mx-auto flex h-16 w-full items-center justify-between min-[761px]:hidden">
-          <NavLogo mobile onNavigate={() => navigateTo("home")} />
-
+        <div className="flex h-16 items-center gap-4 min-[761px]:absolute min-[761px]:right-[clamp(20px,7vw,96px)] min-[761px]:top-1/2 min-[761px]:-translate-y-1/2">
+          <div className="mr-auto min-[761px]:hidden">
+            <NavLogo mobile onNavigate={() => navigateTo("home")} />
+          </div>
+          <Link
+            href={loggedIn ? "/account" : "/join?mode=signin"}
+            onClick={() => setMenuOpen(false)}
+            className={`inline-flex min-h-11 items-center text-[13px] tracking-[.08em] text-gdg-highlight hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gdg-highlight ${loggedIn ? "min-[761px]:hidden" : ""}`}
+          >
+            {loggedIn ? "Account" : "Log in"}
+          </Link>
           <button
-            className="group grid size-12 place-items-center text-white outline-none"
+            className="group grid size-12 place-items-center text-white focus-visible:outline-2 focus-visible:outline-gdg-highlight min-[761px]:hidden"
             type="button"
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             aria-label={
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
@@ -179,26 +173,30 @@ export default function Navbar({
         </div>
 
         <div
-          className={`absolute inset-x-0 top-full grid overflow-hidden bg-[#030506] transition-[grid-template-rows,opacity] duration-300 min-[761px]:hidden ${
+          className={`absolute inset-x-0 top-full grid max-h-[calc(100dvh-88px)] overflow-y-auto bg-[#030506] transition-[grid-template-rows,opacity] duration-300 min-[761px]:hidden ${
             menuOpen
               ? "grid-rows-[1fr] border-t border-white/15 opacity-100"
               : "pointer-events-none grid-rows-[0fr] opacity-0"
           }`}
+          id="mobile-navigation"
+          inert={!menuOpen}
           aria-hidden={!menuOpen}
         >
           <div className="min-h-0 overflow-hidden">
             <div className="px-5 py-3">
-              {navigation.map((item) => (
-                <button
-                  className="flex w-full cursor-pointer items-center border-b border-white/15 px-2 py-4 text-sm font-extrabold tracking-[.1em] uppercase transition-colors last:border-b-0 hover:text-[#17DFB4] focus-visible:text-[#17DFB4] focus-visible:outline-2 focus-visible:outline-[#17DFB4]"
-                  key={item}
-                  type="button"
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => navigateTo(item.toLowerCase())}
-                >
-                  <span>{item}</span>
-                </button>
-              ))}
+              {navigation
+                .filter((item) => item !== "Account")
+                .map((item) => (
+                  <button
+                    className="flex w-full cursor-pointer items-center border-b border-white/15 px-2 py-4 text-sm font-extrabold tracking-[.1em] uppercase transition-colors last:border-b-0 hover:text-[#17DFB4] focus-visible:text-[#17DFB4] focus-visible:outline-2 focus-visible:outline-[#17DFB4]"
+                    key={item}
+                    type="button"
+                    tabIndex={menuOpen ? 0 : -1}
+                    onClick={() => navigateTo(item.toLowerCase())}
+                  >
+                    <span>{item}</span>
+                  </button>
+                ))}
             </div>
           </div>
         </div>

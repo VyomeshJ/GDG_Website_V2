@@ -11,7 +11,7 @@ const icons = [
   { file: "Spec Icon-3.svg", left: "84%", top: "27%", size: 132, rotate: -8 },
   { file: "Spec Icon-4.svg", left: "4%", top: "37%", size: 164, rotate: 7 },
   { file: "Spec Icon-5.svg", left: "68%", top: "42%", size: 116, rotate: -14 },
-  { file: "Spec Icon-6.svg", left: "17%", top: "55%", size: 134, rotate: -7 },
+  { file: "Spec Icon-6.svg", left: "7%", top: "59%", size: 112, rotate: -7 },
   { file: "Spec Icon-7.svg", left: "82%", top: "61%", size: 160, rotate: 12 },
   { file: "Spec Icon-8.svg", left: "3%", top: "76%", size: 122, rotate: 10 },
   { file: "Spec Icon-9.svg", left: "58%", top: "79%", size: 142, rotate: -10 },
@@ -101,7 +101,7 @@ export default function Philosophy() {
 
       <div className="ultrawide-philosophy-content relative z-10 mx-auto flex min-h-[620px] max-w-[860px] items-center justify-center max-[760px]:min-h-[730px]">
         <motion.article
-          className="flex min-h-[460px] flex-col justify-center rounded-[18px] bg-white/90 p-[clamp(26px,3.5vw,46px)] text-center shadow-[0_18px_60px_rgba(0,0,0,.12)] backdrop-blur-[3px] max-[760px]:min-h-[540px]"
+          className="flex min-h-[460px] flex-col justify-center bg-white p-[clamp(26px,3.5vw,46px)] text-center max-[760px]:min-h-[540px]"
           data-mobile-static-transform="true"
           initial={animationsDisabled ? false : "hidden"}
           animate={animationsDisabled ? { opacity: 1, y: 0 } : undefined}

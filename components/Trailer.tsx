@@ -9,13 +9,9 @@ export default function Trailer() {
   return (
     <section
       data-section="trailer"
-      className="relative isolate overflow-hidden bg-black px-[clamp(20px,7vw,110px)] pt-[clamp(140px,16vw,220px)] pb-[clamp(52px,6vw,82px)] text-white"
+      className="relative isolate overflow-hidden bg-black px-[clamp(20px,7vw,110px)] pt-[clamp(64px,8vw,104px)] pb-[clamp(52px,6vw,82px)] text-white"
       aria-labelledby="trailer-heading"
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(120px,14vw,200px)] bg-[linear-gradient(to_bottom,#fff_0%,rgba(255,255,255,.82)_22%,rgba(255,255,255,.38)_50%,rgba(255,255,255,.08)_76%,#000_100%)]"
-        aria-hidden="true"
-      />
       <div className="ultrawide-trailer-container relative mx-auto max-w-[900px]">
         <motion.h2
           id="trailer-heading"
@@ -29,7 +25,7 @@ export default function Trailer() {
           Our Trailer
         </motion.h2>
         <motion.div
-          className="overflow-hidden rounded-[16px] border border-white/15 bg-black shadow-[0_24px_70px_rgba(0,0,0,.65)]"
+          className="overflow-hidden rounded-[16px] border border-white/15 bg-black"
           data-mobile-static-transform="true"
           initial={animationsDisabled ? false : { opacity: 0, scale: 0.72 }}
           whileInView={

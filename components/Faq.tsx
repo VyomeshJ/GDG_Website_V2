@@ -44,20 +44,12 @@ export default function Faq() {
   return (
     <section
       data-section="faq"
-      className="relative isolate min-h-[1250px] scroll-mt-24 overflow-hidden bg-white px-[clamp(20px,5vw,72px)] pt-[clamp(180px,20vw,280px)] pb-[clamp(60px,7vw,90px)] text-[#292929] max-[760px]:min-h-[1300px] max-[760px]:scroll-mt-22 max-[760px]:pt-40"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-white px-[clamp(20px,5vw,72px)] pt-[clamp(80px,10vw,140px)] pb-[clamp(60px,7vw,90px)] text-[#292929] max-[760px]:scroll-mt-22 max-[760px]:pt-20"
       aria-labelledby="faq-heading"
     >
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-60"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[0.09]"
         style={{ backgroundImage: "url('/assets/Pattern.svg')" }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(260px,32vw,460px)] bg-[linear-gradient(to_bottom,#fff_0%,#fff_18%,rgba(255,255,255,.94)_38%,rgba(255,255,255,.55)_68%,transparent_100%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[clamp(260px,28vw,420px)] bg-[linear-gradient(to_bottom,transparent_0%,rgba(255,255,255,.48)_42%,rgba(255,255,255,.9)_72%,#fff_100%)]"
         aria-hidden="true"
       />
 
@@ -75,10 +67,6 @@ export default function Faq() {
         </motion.h2>
 
         <div className="relative z-0">
-          <div
-            className="pointer-events-none absolute -inset-x-[clamp(24px,7vw,110px)] -inset-y-[clamp(36px,5vw,72px)] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.98)_0%,rgba(255,255,255,.96)_48%,rgba(255,255,255,.72)_70%,rgba(255,255,255,.3)_84%,transparent_100%)]"
-            aria-hidden="true"
-          />
           <motion.div
             className="relative grid grid-cols-3 items-start gap-[clamp(28px,5vw,76px)] max-[760px]:grid-cols-1 max-[760px]:gap-14"
             data-mobile-static="true"

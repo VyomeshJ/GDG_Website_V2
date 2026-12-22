@@ -1,22 +1,28 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight, Check, MailCheck } from "lucide-react";
 import { authClient } from "@/lib/neon/browser";
 const subscribe = () => () => {};
 const paths = [
   ["new", "New member", "I’m joining GDG for the first time.", "g"],
-  ["returning", "Returning member", "I’ve been a member before.", "r"],
+  [
+    "returning",
+    "Returning member",
+    "I’ve joined GDG before but need an account.",
+    "r",
+  ],
   ["executive", "Executive applicant", "I’d like to help run the guild.", "b"],
 ] as const;
 
 type Mode = "signup" | "signin" | "admin";
 
 export default function AuthForm({
-  initial,
+  mode,
   configured,
 }: {
-  initial: Mode;
+  mode: Mode;
   configured: boolean;
 }) {
   const ready = useSyncExternalStore(
@@ -24,7 +30,6 @@ export default function AuthForm({
     () => true,
     () => false,
   );
-  const [mode, setMode] = useState(initial);
   const [email, setEmail] = useState("");
   const [path, setPath] = useState<string>("new");
   const [pending, setPending] = useState(false);
@@ -32,8 +37,7 @@ export default function AuthForm({
   const [error, setError] = useState("");
   const [resent, setResent] = useState(false);
   const isSignup = mode === "signup";
-  function change(next: Mode) {
-    setMode(next);
+  function changeEmail() {
     setSent(false);
     setError("");
     setResent(false);
@@ -91,19 +95,8 @@ export default function AuthForm({
   return (
     <div className="g-join">
       <section className="g-intro">
-        <div className="g-row">
-          <div className="g-kicker">
-            <span className="g-pixel" /> UoA Game Developer Guild
-          </div>
-          {isSignup && !sent && (
-            <button
-              type="button"
-              className="g-link g-mobile-signin"
-              onClick={() => change("signin")}
-            >
-              Sign in
-            </button>
-          )}
+        <div className="g-kicker">
+          <span className="g-pixel" /> UoA Game Developer Guild
         </div>
         <h1>
           {isSignup ? (
@@ -119,8 +112,8 @@ export default function AuthForm({
         {isSignup ? (
           <>
             <p>
-              Meet teammates, enter game jams and earn awards. Show your work
-              at Showcase Nights and Armageddon. Beginners, graduates and people
+              Meet teammates, enter game jams and earn awards. Show your work at
+              Showcase Nights and Armageddon. Beginners, graduates and people
               outside UoA are welcome.
             </p>
             <fieldset className="g-paths" disabled={pending || sent}>
@@ -189,7 +182,7 @@ export default function AuthForm({
               ? "Create account"
               : mode === "admin"
                 ? "Admin sign in"
-                : "Welcome back"}
+                : "Log in"}
         </h2>
         <p>
           {sent ? (
@@ -281,23 +274,18 @@ export default function AuthForm({
         </form>
         <div className="g-switch">
           {sent ? (
-            <button
-              className="g-link"
-              disabled={pending}
-              onClick={() => change(mode)}
-            >
+            <button className="g-link" disabled={pending} onClick={changeEmail}>
               Use a different email
             </button>
           ) : (
             <>
               {isSignup ? "Already have an account? " : "New to the website? "}
-              <button
+              <Link
                 className="g-link"
-                disabled={pending}
-                onClick={() => change(isSignup ? "signin" : "signup")}
+                href={isSignup ? "/join?mode=signin" : "/join"}
               >
-                {isSignup ? "Sign in" : "Create account"}
-              </button>
+                {isSignup ? "Log in" : "Create account"}
+              </Link>
             </>
           )}
         </div>

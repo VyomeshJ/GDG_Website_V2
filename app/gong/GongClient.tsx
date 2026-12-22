@@ -43,11 +43,8 @@ export default function GongClient() {
           border: 0,
           borderRadius: "26px",
           background: isHovered ? "#9a9a9a" : "#878787",
-          boxShadow: isHovered
-            ? "0 12px 28px rgba(0, 0, 0, 0.35)"
-            : "0 10px 24px rgba(0, 0, 0, 0.25)",
           cursor: "pointer",
-          transition: "background-color 160ms ease, box-shadow 160ms ease",
+          transition: "background-color 160ms ease",
           display: "flex",
           position: "relative",
           alignItems: "center",

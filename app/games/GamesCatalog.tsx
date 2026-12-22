@@ -82,7 +82,7 @@ export default function GamesCatalog() {
   return (
     <section className="pt-40 relative bg-black px-[clamp(20px,5vw,72px)] py-[clamp(48px,6vw,82px)] text-ink">
       <div className="ultrawide-games-container mx-auto max-w-362.5">
-        <div className="mb-10 overflow-hidden rounded-[18px] border-2 border-white/10 bg-[#151515] shadow-[0_18px_50px_rgba(0,0,0,.35)]">
+        <div className="mb-10 overflow-hidden rounded-[18px] border-2 border-white/10 bg-[#151515]">
           <div className="flex flex-col gap-5 bg-[#151515] p-[clamp(20px,3vw,34px)] text-white">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
@@ -164,7 +164,7 @@ export default function GamesCatalog() {
           <div className="ultrawide-games-grid grid grid-cols-1 gap-[clamp(20px,2.5vw,34px)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredGames.map((game) => (
               <a
-                className="group flex min-h-122.5 flex-col overflow-hidden rounded-2xl border-2 border-white/10 bg-[#151515] text-white shadow-[0_14px_35px_rgba(0,0,0,.35)] transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transform-none motion-reduce:transition-none"
+                className="group flex min-h-122.5 flex-col overflow-hidden rounded-2xl border-2 border-white/10 bg-[#151515] text-white transition-colors duration-150 hover:border-gdg-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transform-none motion-reduce:transition-none"
                 href={game.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -173,19 +173,19 @@ export default function GamesCatalog() {
                 <div className="relative aspect-315/250 overflow-hidden bg-[#262626]">
                   {game.image ? (
                     <Image
-                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none bg-gdg-primary"
+                      className="object-cover bg-gdg-primary"
                       src={game.image}
                       alt={`${game.title} Cover Art`}
                       fill
                       sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                     />
                   ) : (
-                    <div className="grid size-full place-items-center bg-[#262626] p-8 text-center font-boxel text-2xl text-white uppercase bg-linear-to-t from-gdg-primary to-gdg-highlight/28">
+                    <div className="grid size-full place-items-center bg-gdg-primary p-8 text-center font-boxel text-2xl text-white uppercase">
                       {game.title}
                     </div>
                   )}
                   {game.playable && (
-                    <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-xs font-black text-[#151515] shadow-lg">
+                    <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-xs font-black text-[#151515]">
                       Runs on Web Browser
                     </span>
                   )}

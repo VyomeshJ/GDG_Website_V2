@@ -23,7 +23,7 @@ export default async function GuildLayout({
   const auth = await session();
   return (
     <div className="guild">
-      <Navbar flat signedIn={!!auth} />
+      <Navbar signedIn={!!auth} />
       <main className="guild-main">{children}</main>
       <footer className="guild-footer">
         <span>University of Auckland Game Developer Guild</span>

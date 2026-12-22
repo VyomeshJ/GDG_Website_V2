@@ -35,6 +35,11 @@ body {
   overscroll-behavior-y: none;
 }
 
+/* Leave room for the fixed header when following a section link. */
+main :is(section, h2)[id] {
+  scroll-margin-top: 112px;
+}
+
 @media (max-width: 760px) {
   *,
   *::before,
@@ -42,6 +47,18 @@ body {
     animation: none !important;
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+
+  /* Keep both pixel buttons below the title on short phones. */
+  .ultrawide-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 145px));
+  }
+
+  .ultrawide-hero-actions :is(a, picture, img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 43 / 19;
   }
 
   [data-mobile-static="true"] {
