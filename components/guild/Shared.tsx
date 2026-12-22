@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShieldCheck, ArrowLeft } from "lucide-react";
 import SignOut from "./SignOut";
 import { formatDate, money, type Term } from "@/lib/guild/membership";
 
@@ -37,15 +38,20 @@ export function Topbar({
 }) {
   return (
     <div className="g-row g-topbar">
-      {back && (
+      {back ? (
         <Link className="g-link" href={back}>
+          <ArrowLeft size={16} />
           {back === "/admin" ? "All members" : "My account"}
         </Link>
+      ) : (
+        <span className="g-kicker">
+          <span className="g-pixel" /> Member dashboard
+        </span>
       )}
-      <div className="actions">
+      <div>
         {admin && (
           <Link href="/admin" className="g-link">
-            Manage members
+            <ShieldCheck size={17} /> Council
           </Link>
         )}
         <SignOut />
@@ -67,7 +73,7 @@ export function TermRow({ term }: { term: Term }) {
             : term.note || "Recorded " + formatDate(term.created_at)}
         </small>
       </div>
-      <span className={term.voided_at ? "muted" : "g-accent"}>
+      <span className={"g-tag " + (term.voided_at ? "" : "active")}>
         {term.voided_at
           ? "Void"
           : term.basis === "waived"

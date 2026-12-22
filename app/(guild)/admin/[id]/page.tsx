@@ -60,21 +60,20 @@ export default async function MemberRecord({
   const today = todayNZ();
   const pass = membership(terms, today);
   return (
-    <div className="g-record">
+    <div className="g-dashboard g-record">
       <Topbar back="/admin" />
       <Notice code={(await searchParams).notice} />
+      <div className="g-kicker">
+        {profile.member_type} member · {pass.status}
+      </div>
       <h1>
         {profile.first_name} {profile.last_name}
       </h1>
       <p>
-        <a href={"mailto:" + profile.email}>{profile.email}</a>
-      </p>
-      <p className="muted">
-        {profile.member_type === "new" ? "New member" : "Returning member"} ·{" "}
-        {pass.status} · Requested {durationLabel(profile).toLowerCase()}
+        {profile.email} · Requested {durationLabel(profile).toLowerCase()}
       </p>
       <div className="g-dashboard-grid">
-        <div>
+        <div className="g-stack">
           <section className="g-panel">
             <h2>Membership history</h2>
             {!terms.length && <p>No periods recorded.</p>}
@@ -108,7 +107,7 @@ export default async function MemberRecord({
             <section key={a.id} className="g-panel">
               <div className="g-row">
                 <h2>Executive application</h2>
-                <span className="g-status">{a.status}</span>
+                <span className={"g-tag " + a.status}>{a.status}</span>
               </div>
               <p>Submitted {formatDate(a.created_at)}</p>
               <Answers steps={executiveSteps} source={a} />
@@ -123,7 +122,7 @@ export default async function MemberRecord({
                   <p>
                     Approval does not grant admin permissions or waive fees.
                   </p>
-                  <div className="actions">
+                  <div className="g-row">
                     <Submit decision="approved">Approve</Submit>
                     <Submit decision="declined" secondary>
                       Decline

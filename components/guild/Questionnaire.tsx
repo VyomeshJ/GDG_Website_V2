@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { saveForm } from "@/app/(guild)/actions";
 import {
   profileSteps,
@@ -45,17 +46,15 @@ function Field({
   );
   const helper = q.help && <span className="g-help">{q.help}</span>;
   const other = q.other && (list.includes("other") || text === "other") && (
-    <label className="g-field">
-      Please specify
-      <input
-        type="text"
-        aria-label={"Other answer for " + q.label}
-        maxLength={160}
-        required
-        value={answers[q.name + "_other"] ?? ""}
-        onChange={(e) => set(q.name + "_other", e.target.value)}
-      />
-    </label>
+    <input
+      type="text"
+      aria-label={"Other answer for " + q.label}
+      placeholder="Please specify"
+      maxLength={160}
+      required
+      value={answers[q.name + "_other"] ?? ""}
+      onChange={(e) => set(q.name + "_other", e.target.value)}
+    />
   );
   if (q.kind === "multiple" || q.kind === "radio" || q.kind === "scale") {
     return (
@@ -116,7 +115,6 @@ function Field({
         {helper}
         <select
           id={q.name}
-          required={q.required}
           value={text}
           onChange={(e) => set(q.name, e.target.value)}
         >
@@ -143,7 +141,6 @@ function Field({
       {helper}
       {q.kind === "textarea" ? (
         <textarea
-          required={q.required}
           maxLength={2000}
           rows={3}
           value={text}
@@ -207,7 +204,6 @@ export default function Questionnaire({
   const [resume, setResume] = useState<Draft | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const { type, step, answers, apply } = draft;
   const steps = executive ? executiveSteps : profileSteps(type === "returning");
@@ -246,9 +242,6 @@ export default function Questionnaire({
   function move(index: number) {
     update({ step: index });
     window.scrollTo(0, 0);
-    requestAnimationFrame(() =>
-      headingRef.current?.focus({ preventScroll: true }),
-    );
   }
   function report(message: string) {
     setError(message);
@@ -280,32 +273,32 @@ export default function Questionnaire({
     <section className="g-narrow">
       <div className="g-row g-formhead">
         <Link href="/account" className="g-link">
-          My account
+          <ArrowLeft size={16} /> Account
         </Link>
-        <span className="muted">
+        <span>
+          Step {step + 1} of {steps.length}
+        </span>
+      </div>
+      <div className="g-progress">
+        <span style={{ width: ((step + 1) / steps.length) * 100 + "%" }} />
+      </div>
+      <form method="post" className="g-panel g-wizard" onSubmit={submit}>
+        <div className="g-kicker">
           {executive
             ? "Executive team · 2027"
             : profile
               ? "Edit profile"
-              : "Member registration"}{" "}
-          · Step {step + 1} of {steps.length}
-        </span>
-      </div>
-      <form method="post" className="g-wizard" onSubmit={submit}>
-        <h1 tabIndex={-1} ref={headingRef}>
-          {current.title}
-        </h1>
-        {current.intro && <p>{current.intro}</p>}
+              : "Member registration"}
+        </div>
+        <h1>{current.title}</h1>
+        <p>{current.intro}</p>
         {resume && (
           <div className="g-notice g-row">
             You have a saved draft in this tab.
             <button
               type="button"
               className="g-link"
-              onClick={() => {
-                update(resume);
-                requestAnimationFrame(() => headingRef.current?.focus());
-              }}
+              onClick={() => update(resume)}
             >
               Resume
             </button>
@@ -322,8 +315,7 @@ export default function Questionnaire({
           </div>
         )}
         {!executive && !profile && step === 0 && (
-          <fieldset className="g-track">
-            <legend className="sr-only">Membership type</legend>
+          <div className="g-track">
             <div className="g-radio g-choices">
               {(["new", "returning"] as const).map((t) => (
                 <label key={t} data-selected={type === t}>
@@ -345,7 +337,7 @@ export default function Questionnaire({
               />{" "}
               I’d also like to apply for the executive team.
             </label>
-          </fieldset>
+          </div>
         )}
         <div className="g-fields" key={step}>
           {current.questions.map((q) => (
@@ -372,7 +364,7 @@ export default function Questionnaire({
               disabled={pending}
               onClick={() => move(step - 1)}
             >
-              Back
+              <ArrowLeft size={16} /> Back
             </button>
           ) : (
             <small>* Required fields</small>
@@ -387,6 +379,7 @@ export default function Questionnaire({
                   : apply
                     ? "Save and apply"
                     : "Save profile"}
+            {last ? <Check size={18} /> : <ArrowRight size={18} />}
           </button>
         </div>
         <small className="g-privacy">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PublicPage from "@/components/PublicPage";
+import Image from "next/image";
+import Navbar from "@/components/Navbar";
 import GongClient from "./GongClient";
 
 export const metadata: Metadata = {
@@ -12,11 +13,22 @@ export const metadata: Metadata = {
 
 export default function GongPage() {
   return (
-    <PublicPage>
-      <div className="gong">
-        <h1>Ring the gong</h1>
-        <GongClient />
-      </div>
-    </PublicPage>
+    <main
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#2c2c2c]"
+      style={{
+        backgroundColor: "#2c2c2c",
+      }}
+    >
+      <Image
+        className="-z-10 object-cover"
+        src="/BG/WhatAreWeBG.png"
+        alt=""
+        fill
+        sizes="100vw"
+        priority
+      />
+      <Navbar />
+      <GongClient />
+    </main>
   );
 }

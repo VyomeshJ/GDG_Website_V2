@@ -54,8 +54,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f7f2",
-  colorScheme: "light",
+  themeColor: "#030506",
+  colorScheme: "dark",
 };
 
 const organizationSchema = {
@@ -84,12 +84,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-NZ">
-      <body>
+      <body className="m-0 bg-black font-k2d text-ink">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         {children}
       </body>

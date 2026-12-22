@@ -46,6 +46,7 @@ export default async function Admin({
     <div className="g-admin">
       <Topbar back="/account" />
       <Notice code={(await searchParams).notice} />
+      <div className="g-kicker">Council dashboard</div>
       <h1>Members</h1>
       <Roster members={members} />
     </div>

@@ -4,7 +4,6 @@ const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
   poweredByHeader: false,
-  devIndicators: false,
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2_678_400,
