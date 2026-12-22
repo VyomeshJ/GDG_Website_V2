@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
 import { formatDate, money } from "@/lib/guild/membership";
 
 type Member = {
@@ -43,85 +42,122 @@ export default function Roster({ members }: { members: Member[] }) {
         s.toLowerCase().includes(query.trim().toLowerCase()),
       ),
   );
+
   return (
     <>
-      <div className="g-filters">
-        {filters.map((f) => (
-          <button
-            key={f}
-            aria-pressed={f === filter}
-            onClick={() => {
-              setFilter(f);
-              setLimit(40);
-            }}
-          >
-            {f} <span>{members.filter((m) => matches(m, f)).length}</span>
-          </button>
-        ))}
-      </div>
-      <div className="g-panel g-roster">
-        <label className="g-search">
-          <Search size={20} />
+      <div className="g-roster-controls">
+        <label className="g-field">
+          Search members
           <input
             type="search"
-            placeholder="Search by name, email, Discord or UPI"
-            aria-label="Search members"
+            placeholder="Name, email, Discord or UPI"
             value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
+            onChange={(event) => {
+              setQuery(event.target.value);
               setLimit(40);
             }}
           />
         </label>
-        <div className="g-listrow g-listhead" aria-hidden="true">
-          <span>Member</span>
-          <span>Status</span>
-          <span>Fee</span>
-          <span>Covered through</span>
-          <span />
-        </div>
-        {shown.slice(0, limit).map((m) => (
-          <Link
-            key={m.user_id}
-            href={"/admin/" + m.user_id}
-            className="g-listrow"
+        <label>
+          Filter by
+          <select
+            value={filter}
+            onChange={(event) => {
+              setFilter(event.target.value);
+              setLimit(40);
+            }}
           >
-            <div>
-              <strong>
-                {m.first_name} {m.last_name}
-              </strong>
-              <small>{m.email}</small>
-              {m.review && (
-                <small className="g-accent">Exec review requested</small>
-              )}
-            </div>
-            <span className={"g-tag " + m.status.toLowerCase()}>
-              {m.status}
-            </span>
-            <span>
-              {m.basis === "paid"
-                ? money(m.amount!) + " paid"
-                : m.basis === "waived"
-                  ? "Waived"
-                  : "Unrecorded"}
-            </span>
-            <span>{m.through ? formatDate(m.through) : "No dates"}</span>
-            <ArrowRight size={17} />
-          </Link>
-        ))}
-        {!shown.length && (
-          <p className="g-empty">
-            {members.length
-              ? "No members match those filters."
-              : "No registrations yet. Completed member profiles will appear here."}
-          </p>
-        )}
-        {shown.length > limit && (
-          <button className="g-link" onClick={() => setLimit(limit + 40)}>
-            Show more members
+            {filters.map((f) => (
+              <option key={f} value={f}>
+                {f} ({members.filter((m) => matches(m, f)).length})
+              </option>
+            ))}
+          </select>
+        </label>
+        {(query || filter !== "All") && (
+          <button
+            className="text-button"
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setFilter("All");
+              setLimit(40);
+            }}
+          >
+            Clear filters
           </button>
         )}
       </div>
+      <p className="muted" role="status">
+        {shown.length
+          ? shown.length > limit
+            ? `Showing ${limit} of ${shown.length} members`
+            : shown.length === 1
+              ? "1 member"
+              : `${shown.length} members`
+          : members.length
+            ? "No members match those filters."
+            : "No registrations yet. Completed profiles will appear here."}
+      </p>
+      {shown.length > 0 && (
+        <table className="g-roster">
+          <caption className="sr-only">
+            Member records and membership dates
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Member</th>
+              <th scope="col">Status</th>
+              <th scope="col">Fee</th>
+              <th scope="col">Covered through</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.slice(0, limit).map((m) => (
+              <tr key={m.user_id}>
+                <th scope="row">
+                  <Link href={"/admin/" + m.user_id}>
+                    {m.first_name} {m.last_name}
+                  </Link>
+                  <small>{m.email}</small>
+                  {m.review && (
+                    <small className="g-accent">Exec review requested</small>
+                  )}
+                </th>
+                <td className={m.status === "Active" ? "g-accent" : undefined}>
+                  {m.status}
+                </td>
+                <td>
+                  {m.basis === "paid"
+                    ? money(m.amount!) + " paid"
+                    : m.basis === "waived"
+                      ? "Waived"
+                      : "Unrecorded"}
+                </td>
+                <td>
+                  {m.through ? (
+                    <>
+                      <span className="g-mobile-label">Through </span>
+                      {formatDate(m.through)}
+                    </>
+                  ) : (
+                    "No dates"
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {shown.length > limit && (
+        <button
+          className="g-link"
+          type="button"
+          onClick={() => setLimit(limit + 40)}
+        >
+          Show more members
+        </button>
+      )}
     </>
   );
 }

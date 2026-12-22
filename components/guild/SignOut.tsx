@@ -1,5 +1,4 @@
 "use client";
-import { LogOut } from "lucide-react";
 import { useState } from "react";
 import { authClient } from "@/lib/neon/browser";
 export default function SignOut() {
@@ -28,7 +27,6 @@ export default function SignOut() {
         window.location.replace("/");
       }}
     >
-      <LogOut size={16} />
       {pending ? "Signing out…" : failed ? "Retry sign out" : "Sign out"}
     </button>
   );

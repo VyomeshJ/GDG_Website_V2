@@ -1,13 +1,17 @@
 "use client";
 import Image from "next/image";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { ArrowRight, Check, MailCheck } from "lucide-react";
 import { authClient } from "@/lib/neon/browser";
 const subscribe = () => () => {};
 const paths = [
-  ["new", "New member", "I’m joining GDG for the first time.", "g"],
+  ["new", "New member", "This is my first semester with GDG.", "g"],
   ["returning", "Returning member", "I’ve been a member before.", "r"],
-  ["executive", "Executive applicant", "I’d like to help run the guild.", "b"],
+  [
+    "executive",
+    "Executive applicant",
+    "I’d like to help run the guild in 2027.",
+    "b",
+  ],
 ] as const;
 
 type Mode = "signup" | "signin" | "admin";
@@ -90,172 +94,138 @@ export default function AuthForm({
 
   return (
     <div className="g-join">
-      <section className="g-intro">
-        <div className="g-row">
-          <div className="g-kicker">
-            <span className="g-pixel" /> UoA Game Developer Guild
-          </div>
-          {isSignup && !sent && (
-            <button
-              type="button"
-              className="g-link g-mobile-signin"
-              onClick={() => change("signin")}
-            >
-              Sign in
-            </button>
-          )}
-        </div>
+      <div className="prose">
         <h1>
-          {isSignup ? (
-            <>
-              Join the <em>Guild</em>
-            </>
-          ) : (
-            <>
-              Your guild <em>account</em>
-            </>
-          )}
-        </h1>
-        {isSignup ? (
-          <>
-            <p>
-              Meet teammates, enter game jams and earn awards. Show your work
-              at Showcase Nights and Armageddon. Beginners, graduates and people
-              outside UoA are welcome.
-            </p>
-            <fieldset className="g-paths" disabled={pending || sent}>
-              <legend>Choose your path</legend>
-              {paths.map(([value, label, description, image]) => (
-                <label key={value} data-selected={path === value}>
-                  <input
-                    type="radio"
-                    name="path"
-                    value={value}
-                    checked={path === value}
-                    onChange={() => setPath(value)}
-                    className="sr-only"
-                  />
-                  <Image
-                    src={`/assets/${image}_dude.png`}
-                    alt=""
-                    width={54}
-                    height={54}
-                    unoptimized
-                  />
-                  <span>
-                    <strong>{label}</strong>
-                    <small>{description}</small>
-                  </span>
-                  <span className="g-check">
-                    {path === value && <Check size={15} strokeWidth={3} />}
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-            <p className="g-price">
-              NZ$5 per semester <span>•</span> NZ$9 for two <span>•</span> No
-              charge today
-            </p>
-          </>
-        ) : (
-          <>
-            <p>
-              {mode === "admin"
-                ? "Use your approved club email. Council access is checked each time you sign in."
-                : "Check your membership dates, update your details and find out what’s happening at GDG."}
-            </p>
-            <div className="g-party" aria-hidden="true">
-              {["g", "r", "b"].map((letter) => (
-                <Image
-                  key={letter}
-                  src={`/assets/${letter}_dude.png`}
-                  width={110}
-                  height={110}
-                  alt=""
-                  unoptimized
-                />
-              ))}
-            </div>
-          </>
-        )}
-      </section>
-
-      <section className="g-panel g-auth">
-        {sent && <MailCheck size={36} className="g-accent mb-4" />}
-        <h2>
           {sent
             ? "Check your email"
             : isSignup
-              ? "Create account"
+              ? "Join the guild"
               : mode === "admin"
                 ? "Admin sign in"
-                : "Welcome back"}
-        </h2>
-        <p>
-          {sent ? (
-            <>
-              Enter the code sent to <strong>{email}</strong>. Check your junk
-              folder if it hasn’t arrived.
-            </>
-          ) : isSignup ? (
-            "We’ll send you a one-time code. Verify your email, then finish your member profile."
-          ) : (
-            "Use the email you registered with. We’ll send you a one-time sign-in code."
-          )}
-        </p>
-        <form
-          method="post"
-          className="g-stack"
-          onSubmit={submit}
-          key={sent ? "code" : mode}
-        >
-          {sent ? (
-            <label className="g-field">
-              Email code
-              <input
-                name="otp"
-                type="text"
-                autoFocus
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                pattern="[0-9]{6}"
-                minLength={6}
-                maxLength={6}
-                placeholder="6-digit code"
-                required
-              />
-            </label>
-          ) : (
-            <label className="g-field">
-              Email address
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                defaultValue={email}
-                onChange={(e) => setEmail(e.target.value)}
-                maxLength={254}
-                placeholder="you@example.com"
-                required
-              />
-            </label>
-          )}
-          {!configured && (
-            <p className="g-alert">
-              Account setup is temporarily unavailable. Contact
-              council@uoagdg.com for help.
+                : "Sign in"}
+        </h1>
+        {sent ? (
+          <p>
+            We sent a six-digit code to <strong>{email}</strong>. Check your
+            junk folder if you can’t find it.
+          </p>
+        ) : isSignup ? (
+          <>
+            <p>
+              Join a game jam, meet teammates and show your game at Showcase
+              Night or Armageddon. You can join even if you’re new to games or
+              study outside UoA.
             </p>
-          )}
-          {resent && !error && (
-            <p role="status" className="g-notice">
-              A new code is on its way.
+            <p>
+              Membership costs <strong>NZ$5 for one semester</strong> or{" "}
+              <strong>NZ$9 for two</strong>. You won’t be charged today.
             </p>
-          )}
-          {error && (
-            <p role="alert" className="g-alert">
-              {error}
-            </p>
-          )}
+          </>
+        ) : (
+          <p>
+            {mode === "admin"
+              ? "Use your approved council email to manage memberships and review applications."
+              : "Use your membership email to check your dates or update your profile."}
+          </p>
+        )}
+        {!sent && (
+          <p className="g-switch">
+            {isSignup ? "Already have an account? " : "New to the site? "}
+            <button
+              type="button"
+              className="text-button"
+              disabled={pending}
+              onClick={() => change(isSignup ? "signin" : "signup")}
+            >
+              {isSignup ? "Sign in" : "Create an account"}
+            </button>
+          </p>
+        )}
+      </div>
+      <form
+        method="post"
+        className="g-stack g-auth"
+        onSubmit={submit}
+        key={sent ? "code" : mode}
+      >
+        {isSignup && !sent && (
+          <fieldset className="g-paths" disabled={pending}>
+            <legend>Membership type</legend>
+            {paths.map(([value, label, description, image]) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="path"
+                  value={value}
+                  checked={path === value}
+                  onChange={() => setPath(value)}
+                />
+                <span>
+                  <strong>{label}</strong>
+                  <small>{description}</small>
+                </span>
+                <Image
+                  src={"/assets/" + image + "_dude.png"}
+                  alt=""
+                  width={38}
+                  height={38}
+                  unoptimized
+                />
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {sent ? (
+          <label className="g-field">
+            Six-digit code
+            <input
+              name="otp"
+              type="text"
+              autoFocus
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              minLength={6}
+              maxLength={6}
+              required
+            />
+          </label>
+        ) : (
+          <label className="g-field">
+            Email address
+            <input
+              type="email"
+              name="email"
+              autoComplete="email"
+              defaultValue={email}
+              onChange={(e) => setEmail(e.target.value)}
+              maxLength={254}
+              required
+            />
+            <small>
+              {isSignup
+                ? "We’ll email you a one-time code. After verification, you’ll fill in your profile."
+                : "We’ll email you a one-time sign-in code."}
+            </small>
+          </label>
+        )}
+        {!configured && (
+          <p role="alert" className="g-alert">
+            Sign-in is temporarily unavailable. Email{" "}
+            <a href="mailto:council@uoagdg.com">council@uoagdg.com</a> for help.
+          </p>
+        )}
+        {resent && !error && (
+          <p role="status" className="g-notice">
+            We sent a new code.
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="g-alert">
+            {error}
+          </p>
+        )}
+        <div className="actions">
           <button
             className="g-btn"
             type="submit"
@@ -265,8 +235,7 @@ export default function AuthForm({
               ? "Please wait…"
               : sent
                 ? "Verify and continue"
-                : "Send email code"}{" "}
-            <ArrowRight size={18} />
+                : "Send email code"}
           </button>
           {sent && (
             <button
@@ -278,30 +247,18 @@ export default function AuthForm({
               Send a new code
             </button>
           )}
-        </form>
-        <div className="g-switch">
-          {sent ? (
-            <button
-              className="g-link"
-              disabled={pending}
-              onClick={() => change(mode)}
-            >
-              Use a different email
-            </button>
-          ) : (
-            <>
-              {isSignup ? "Already have an account? " : "New to the website? "}
-              <button
-                className="g-link"
-                disabled={pending}
-                onClick={() => change(isSignup ? "signin" : "signup")}
-              >
-                {isSignup ? "Sign in" : "Create account"}
-              </button>
-            </>
-          )}
         </div>
-      </section>
+        {sent && (
+          <button
+            type="button"
+            className="g-link"
+            disabled={pending}
+            onClick={() => change(mode)}
+          >
+            Use a different email
+          </button>
+        )}
+      </form>
     </div>
   );
 }

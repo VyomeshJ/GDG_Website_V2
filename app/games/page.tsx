@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import PublicPage from "@/components/PublicPage";
 import GamesCatalog from "./GamesCatalog";
 
 export const metadata: Metadata = {
@@ -28,10 +27,8 @@ export const metadata: Metadata = {
 
 export default function GamesPage() {
   return (
-    <main className="bg-black">
-      <Navbar />
+    <PublicPage>
       <GamesCatalog />
-      <Footer />
-    </main>
+    </PublicPage>
   );
 }

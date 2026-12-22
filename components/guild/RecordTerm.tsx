@@ -45,8 +45,8 @@ export default function RecordTerm({
     <form action={recordTerm} className="g-panel g-stack">
       <h2>Record membership</h2>
       <p>
-        Confirm the fee or waiver separately. This entry updates the member’s
-        dashboard and does not take a payment.
+        Confirm the fee or waiver first. Saving these dates updates the member’s
+        dashboard. No payment is taken here.
       </p>
       <input type="hidden" name="user_id" value={id} />
       <label className="g-field">
