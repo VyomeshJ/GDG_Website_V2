@@ -7,7 +7,7 @@ export default function LoadingState() {
       aria-busy="true"
       aria-label="Loading"
     >
-      <p>loding screen...</p>
+      <p>Loading…</p>
     </section>
   );
 }
